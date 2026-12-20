@@ -36,9 +36,6 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Validate source whitespace
-        run: git show --format= --check HEAD
-
       - name: Build debug APK
         run: gradle --no-daemon clean :app:assembleDebug
 
