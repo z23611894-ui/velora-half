@@ -1317,3 +1317,164 @@
   }
 })();
 
+
+/* VELORA_TERMUX_UI_ACCESSIBILITY_PATCH_20261220 */
+(() => {
+  'use strict';
+
+  if (document.getElementById('velora-termux-ui-accessibility-patch')) return;
+
+  const style = document.createElement('style');
+  style.id = 'velora-termux-ui-accessibility-patch';
+
+  style.textContent = `
+    :root {
+      --velora-black: #05080e;
+      --velora-navy: #17243a;
+      --velora-navy-2: #263650;
+      --velora-silver: #d9e0e9;
+      --velora-gold: #c6a85b;
+      --velora-gold-soft: #e8d8aa;
+    }
+    html, body { min-height:100%; background:#05080e !important; }
+    body.velora-player-mode {
+      background:#05080e !important; color:#eee9dc !important;
+      overflow-x:hidden !important; overflow-y:auto !important;
+      height:auto !important; min-height:100svh !important;
+      padding-bottom:calc(26px + env(safe-area-inset-bottom,0px)) !important;
+    }
+    body.velora-player-mode .topbar, body.velora-player-mode #bottomNav { display:none !important; }
+    body.velora-player-mode .app-shell { min-height:100svh !important; height:auto !important; }
+    body.velora-player-mode #playerScreen {
+      display:block !important; width:100% !important; height:auto !important;
+      min-height:100svh !important; padding:12px 0 calc(26px + env(safe-area-inset-bottom,0px)) !important;
+      margin:0 !important; background:#05080e !important; overflow:visible !important;
+    }
+    #playerScreen .player-top { display:flex !important; align-items:center !important; gap:8px !important; min-height:54px !important; margin:2px 0 14px !important; }
+    #playerScreen .player-tabs { min-width:0 !important; height:52px !important; flex:1 1 auto !important; background:#111b2b !important; border:1px solid #263650 !important; border-radius:17px !important; box-shadow:none !important; }
+    #playerScreen .player-caption { background:#263650 !important; color:#f0e3bd !important; box-shadow:none !important; }
+    #playerScreen .player-top > .icon-button, #playerScreen #playerSettingsBtn {
+      display:grid !important; place-items:center !important; flex:0 0 46px !important;
+      width:46px !important; height:46px !important; padding:0 !important;
+      border-radius:50% !important; line-height:1 !important; color:#eee2c2 !important;
+      background:#142137 !important; border:1px solid #b59a58 !important; box-shadow:none !important; overflow:hidden !important;
+    }
+    #playerScreen .cover-card {
+      position:relative !important; display:grid !important; place-items:center !important;
+      width:100% !important; height:clamp(235px,63vw,292px) !important; min-height:225px !important; max-height:310px !important;
+      margin:0 auto !important; padding:12px !important; overflow:hidden !important;
+      border:1.5px solid #c6a85b !important; border-radius:24px !important; background:#05080e !important; box-shadow:none !important;
+    }
+    #playerScreen .cover-glow { display:none !important; filter:none !important; }
+    #playerScreen .cover-image { position:absolute !important; inset:10px !important; width:calc(100% - 20px) !important; height:calc(100% - 20px) !important; object-fit:contain !important; border-radius:12px !important; background:#05080e !important; }
+    #playerScreen .cover-fallback { position:relative !important; z-index:1 !important; width:100% !important; height:100% !important; display:flex !important; flex-direction:column !important; justify-content:center !important; align-items:center !important; gap:12px !important; text-align:center !important; }
+    #playerScreen .cover-note {
+      display:grid !important; place-items:center !important; width:clamp(112px,34vw,148px) !important; height:clamp(112px,34vw,148px) !important;
+      margin:0 auto !important; border-radius:28px !important;
+      background:linear-gradient(180deg,#e1e6ed 0%,#263650 56%,#927a42 100%) !important;
+      border:1px solid #e6d5a7 !important; color:#fff8e8 !important; font-size:clamp(55px,17vw,76px) !important;
+      line-height:1 !important; box-shadow:none !important; text-shadow:none !important; overflow:hidden !important;
+    }
+    #playerScreen .cover-brand { margin-top:5px !important; color:#d8c58f !important; letter-spacing:2px !important; }
+    #playerScreen .cover-actions { top:9px !important; left:9px !important; right:auto !important; z-index:3 !important; }
+    #playerScreen .cover-edit, #playerScreen .cover-remove { display:grid !important; place-items:center !important; width:38px !important; height:38px !important; padding:0 !important; line-height:1 !important; box-shadow:none !important; }
+    #playerScreen .track-meta { margin:15px 2px 5px !important; text-align:center !important; }
+    #playerScreen .track-meta h2 { display:-webkit-box !important; -webkit-box-orient:vertical !important; -webkit-line-clamp:2 !important; overflow:hidden !important; white-space:normal !important; text-overflow:ellipsis !important; font-size:clamp(19px,5.4vw,25px) !important; line-height:1.42 !important; max-height:2.84em !important; color:#eee7d7 !important; margin:7px 0 !important; }
+    #playerScreen .track-subtitle { color:#aebbd0 !important; font-size:12px !important; }
+    #playerScreen .waveform { margin:10px 0 15px !important; }
+    #playerScreen .waveform i { animation:none !important; filter:none !important; }
+    #playerScreen .seek-area { margin:0 !important; }
+    #playerScreen .time-row { display:flex !important; align-items:center !important; justify-content:space-between !important; gap:6px !important; }
+    #playerScreen .time-readout { min-width:0 !important; flex:1 1 auto !important; justify-content:center !important; direction:ltr !important; white-space:nowrap !important; font-size:clamp(16px,4.9vw,23px) !important; font-variant-numeric:tabular-nums !important; }
+    #playerScreen .repeat-button, #playerScreen .time-jump-toggle { flex:0 0 47px !important; width:47px !important; min-width:47px !important; height:47px !important; display:grid !important; place-items:center !important; padding:0 !important; position:relative !important; overflow:visible !important; background:#142137 !important; color:#ead9ad !important; border:1px solid #b59a58 !important; box-shadow:none !important; }
+    #playerScreen .repeat-button small { position:absolute !important; right:3px !important; bottom:3px !important; min-width:13px !important; text-align:center !important; font-size:9px !important; line-height:1 !important; color:inherit !important; }
+    #playerScreen .repeat-button.active { color:#142137 !important; background:linear-gradient(180deg,#f0e3bd 0%,#d7bb75 62%,#a98a43 100%) !important; border:1px solid #f2e4bd !important; box-shadow:none !important; }
+    #playerScreen .seek-slider { margin:8px 0 0 !important; accent-color:#d9c17f !important; }
+    #playerScreen .transport-controls { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; align-items:start !important; width:100% !important; gap:2px !important; direction:ltr !important; margin:15px 0 18px !important; }
+    #playerScreen .transport { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:flex-start !important; min-width:0 !important; width:100% !important; max-width:none !important; gap:5px !important; overflow:visible !important; padding:0 !important; background:transparent !important; border:0 !important; }
+    #playerScreen .transport-disc { position:relative !important; display:grid !important; place-items:center !important; flex:none !important; width:clamp(48px,13.5vw,58px) !important; height:clamp(48px,13.5vw,58px) !important; margin:0 auto !important; padding:0 !important; overflow:hidden !important; border-radius:50% !important; border:1px solid #e0d3b2 !important; background:linear-gradient(180deg,#dfe5ec 0%,#263a56 54%,#9c8245 100%) !important; color:#fff9ec !important; font-size:clamp(18px,5vw,23px) !important; font-weight:700 !important; line-height:1 !important; text-shadow:none !important; box-shadow:none !important; white-space:nowrap !important; }
+    #playerScreen .play-main .transport-disc { width:clamp(63px,17vw,74px) !important; height:clamp(63px,17vw,74px) !important; border:2px solid #e9d7a5 !important; background:linear-gradient(180deg,#e1e6ed 0%,#263650 54%,#a7894b 100%) !important; color:#fff9ec !important; box-shadow:none !important; }
+    #playerScreen #previousBtn .transport-disc, #playerScreen #nextBtn .transport-disc { font-size:0 !important; }
+    #playerScreen #previousBtn .transport-disc::before { content:""; position:absolute; left:20px; top:50%; transform:translateY(-50%); width:0; height:0; border-top:11px solid transparent; border-bottom:11px solid transparent; border-right:14px solid #f5f6f7; }
+    #playerScreen #previousBtn .transport-disc::after { content:""; position:absolute; left:13px; top:17px; bottom:17px; width:3px; border-radius:2px; background:#f5f6f7; }
+    #playerScreen #nextBtn .transport-disc::before { content:""; position:absolute; right:20px; top:50%; transform:translateY(-50%); width:0; height:0; border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:14px solid #f5f6f7; }
+    #playerScreen #nextBtn .transport-disc::after { content:""; position:absolute; right:13px; top:17px; bottom:17px; width:3px; border-radius:2px; background:#f5f6f7; }
+    #playerScreen #rewindBtn .transport-disc small, #playerScreen #forwardBtn .transport-disc small { position:absolute !important; right:4px !important; bottom:4px !important; display:grid !important; place-items:center !important; min-width:15px !important; height:14px !important; padding:0 3px !important; border-radius:8px !important; background:#101a2a !important; border:1px solid rgba(235,220,181,.55) !important; color:#fff8e8 !important; font-size:8px !important; line-height:1 !important; text-shadow:none !important; }
+    #playerScreen .transport em { display:block !important; width:100% !important; min-height:2em !important; text-align:center !important; white-space:normal !important; overflow-wrap:normal !important; font-size:clamp(9px,2.7vw,12px) !important; line-height:1.25 !important; color:#e0d7c4 !important; font-style:normal !important; }
+    #playerScreen .player-footer { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)) !important; align-items:center !important; justify-items:stretch !important; gap:4px !important; width:100% !important; min-height:88px !important; height:auto !important; margin:12px 0 18px !important; padding:10px 5px calc(12px + env(safe-area-inset-bottom,0px)) !important; border:1px solid #1b2940 !important; border-radius:18px !important; background:#0b111d !important; box-shadow:none !important; }
+    #playerScreen .footer-action { display:flex !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:5px !important; min-width:0 !important; min-height:65px !important; width:100% !important; padding:2px !important; background:transparent !important; border:0 !important; color:#e3d7b9 !important; }
+    #playerScreen .footer-action span { display:grid !important; place-items:center !important; flex:0 0 42px !important; width:42px !important; height:42px !important; margin:0 auto !important; padding:0 !important; overflow:hidden !important; border:1px solid #263650 !important; border-radius:13px !important; background:linear-gradient(180deg,#dfe5ec 0%,#1d2d47 55%,#8f7844 100%) !important; color:#f4e9ce !important; box-shadow:none !important; text-shadow:none !important; }
+    #playerScreen .footer-action span svg { display:block !important; width:23px !important; height:23px !important; }
+    #playerScreen .footer-action small { display:block !important; max-width:100% !important; overflow:visible !important; white-space:normal !important; text-overflow:clip !important; font-size:9px !important; line-height:1.2 !important; text-align:center !important; color:#bec8d7 !important; }
+    #playerScreen .footer-action.active span { background:linear-gradient(180deg,#e5e9ef 0%,#263650 58%,#c0a35c 100%) !important; border-color:#d8c58e !important; color:#fff7e5 !important; box-shadow:none !important; }
+    #playerScreen .footer-action:focus-visible, #playerScreen .transport:focus-visible { outline:2px solid #e6d39b !important; outline-offset:3px !important; }
+    #settingsOverlay .sheet { max-height:calc(100dvh - 20px - env(safe-area-inset-top,0px)) !important; overflow-y:auto !important; overscroll-behavior:contain !important; -webkit-overflow-scrolling:touch !important; }
+    #playerScreen .cover-glow, #playerScreen .player-footer, #playerScreen .cover-card, #playerScreen .transport-disc, #playerScreen .footer-action span, #playerScreen .player-caption { filter:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+    @media (max-width:380px) {
+      #playerScreen .player-footer { grid-template-columns:repeat(5,minmax(0,1fr)) !important; padding-left:2px !important; padding-right:2px !important; }
+      #playerScreen .footer-action span { width:38px !important; height:38px !important; flex-basis:38px !important; }
+      #playerScreen .transport-disc { width:45px !important; height:45px !important; }
+      #playerScreen .play-main .transport-disc { width:58px !important; height:58px !important; }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const svg = {
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 1.7-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V20h-2.4v-.2a1.7 1.7 0 0 0-1.03-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-1.7-1.7.06-.06A1.7 1.7 0 0 0 8.4 15a1.7 1.7 0 0 0-1.56-1.03H6v-2.4h.84A1.7 1.7 0 0 0 8.4 10a1.7 1.7 0 0 0-.34-1.88L8 8.06l1.7-1.7.06.06a1.7 1.7 0 0 0 1.88.34A1.7 1.7 0 0 0 12.67 5.2V5h2.4v.2a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 1.7 1.7-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.56 1.03h.2v2.4h-.2A1.7 1.7 0 0 0 19.4 15Z"/></svg>',
+    volume: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg>',
+    muted: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-.9L12 3Z"/></svg>',
+    starFill: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 3 6.1 6.7 1-4.85 4.72 1.15 6.68L12 17.85 6 21l1.15-6.68L2.3 9.6l6.7-1 3-6.1Z"/></svg>',
+    sleep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+    fullscreen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>'
+  };
+
+  function putIcon(id, kind, label) {
+    const button = document.getElementById(id);
+    if (!button) return;
+    const holder = button.querySelector('span') || button;
+    if (holder.dataset.veloraSvgKind !== kind) {
+      holder.innerHTML = svg[kind];
+      holder.dataset.veloraSvgKind = kind;
+    }
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+  }
+
+  function refreshIcons() {
+    const muteLabel = document.querySelector('#muteBtn small')?.textContent || '';
+    const muted = muteLabel.includes('إلغاء الكتم');
+    const favorite = document.getElementById('favoriteCurrentBtn')?.classList.contains('active');
+    putIcon('settingsBtn','settings','الإعدادات');
+    putIcon('playerSettingsBtn','settings','إعدادات المشغل');
+    putIcon('navSettings','settings','الإعدادات');
+    putIcon('playerSettingsBottom','settings','الإعدادات');
+    putIcon('muteBtn',muted?'muted':'volume',muted?'إلغاء كتم الصوت':'كتم الصوت');
+    putIcon('favoriteCurrentBtn',favorite?'starFill':'star',favorite?'إزالة من المفضلة':'إضافة إلى المفضلة');
+    putIcon('sleepBtn','sleep','مؤقت النوم');
+    putIcon('fullscreenBtn','fullscreen','ملء الشاشة');
+  }
+
+  refreshIcons();
+
+  if ('MutationObserver' in window) {
+    const iconObserver = new MutationObserver(refreshIcons);
+    ['muteBtn','favoriteCurrentBtn'].forEach(id => {
+      const target = document.getElementById(id);
+      if (target) iconObserver.observe(target,{ attributes:true, attributeFilter:['class'], childList:true, subtree:true, characterData:true });
+    });
+  }
+
+  const labels = {
+    previousBtn:'المقطع السابق', nextBtn:'المقطع التالي', rewindBtn:'الرجوع 20 ثانية',
+    forwardBtn:'التقديم 20 ثانية', playPauseBtn:'تشغيل أو إيقاف مؤقت', repeatBtn:'تكرار المقطع',
+    timeJumpToggle:'الانتقال إلى موضع محدد', coverEditBtn:'اختيار صورة غلاف للمقطع',
+    coverRemoveBtn:'إزالة صورة الغلاف', backToLibrary:'العودة إلى المكتبة'
+  };
+  Object.entries(labels).forEach(([id,label]) => { document.getElementById(id)?.setAttribute('aria-label',label); });
+  document.getElementById('playerTitle')?.setAttribute('aria-live','polite');
+  document.getElementById('currentTime')?.setAttribute('aria-live','off');
+  document.getElementById('seekSlider')?.setAttribute('aria-label','موضع التشغيل بالصوت');
+  document.getElementById('coverCard')?.setAttribute('aria-label','صورة غلاف المقطع الحالي');
+})();

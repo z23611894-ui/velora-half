@@ -144,7 +144,7 @@ class VeloraPlaybackService : MediaSessionService() {
         }
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
         savedVolume = prefs.getFloat(KEY_VOLUME, 1f).coerceIn(0f, 1f)
-        player = ExoPlayer.Builder(this).build()
+        player = ExoPlayer.Builder(this).setMaxSeekToPreviousPositionMs(Long.MAX_VALUE).build()
         player.setAudioAttributes(
             AudioAttributes.Builder()
                 .setUsage(C.USAGE_MEDIA)
