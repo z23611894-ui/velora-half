@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D1330">
+  <title>Velora Player</title>
+  <link rel="stylesheet" href="ui-theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>♫</span></div>
+        <div><div class="brand-name">VELORA</div><div class="brand-sub">مشغّل الصوت الفاخر</div></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="refreshBtn" aria-label="تحديث المكتبة" title="فحص مكتبة الهاتف">↻</button>
+        <button class="icon-button" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+      </div>
+    </header>
+
+    <section id="permissionPanel" class="permission-panel hidden">
+      <div class="permission-symbol">♫</div>
+      <h2>مكتبتك الصوتية بانتظار الإذن</h2>
+      <p>اسمح لـ Velora بقراءة ملفات الصوت على الهاتف. لا يوجد استيراد يدوي؛ ستظهر الملفات المتاحة تلقائياً.</p>
+      <button class="gold-button" id="permissionBtn">السماح بالوصول إلى الصوتيات</button>
+    </section>
+
+    <main id="libraryScreen" class="screen active">
+      <div class="headline-row">
+        <div><div class="eyebrow">مجموعتك الشخصية</div><h1>مكتبة الصوت</h1><p class="subline" id="libraryCount">جارٍ فحص الملفات…</p></div>
+        <div class="hero-orb"><span>♫</span></div>
+      </div>
+
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="ابحث عن مقطع صوتي…" autocomplete="off"><button id="clearSearch" class="clear-search hidden" aria-label="مسح البحث">×</button></div>
+
+      <div class="library-tabs">
+        <button class="tab active" data-filter="all">الكل <span id="allCount">0</span></button>
+        <button class="tab" data-filter="favorites">المفضلة <span id="favoriteCount">0</span></button>
+      </div>
+
+      <div class="tools-row">
+        <label class="sort-wrap"><span>الترتيب حسب</span>
+          <select id="sortSelect">
+            <option value="newest">الأحدث تنزيلاً على الهاتف</option>
+            <option value="oldest">الأقدم تنزيلاً على الهاتف</option>
+            <option value="modifiedNew">الأحدث في تاريخ التعديل</option>
+            <option value="modifiedOld">الأقدم في تاريخ التعديل</option>
+            <option value="metadataNew">الأحدث حسب تاريخ الملف الداخلي</option>
+            <option value="metadataOld">الأقدم حسب تاريخ الملف الداخلي</option>
+            <option value="downloads">مجلد التنزيلات أولاً</option>
+            <option value="nameAsc">الاسم تصاعدياً</option>
+            <option value="nameDesc">الاسم تنازلياً</option>
+            <option value="longest">الأطول مدة</option>
+            <option value="shortest">الأقصر مدة</option>
+            <option value="biggest">الأكبر حجماً</option>
+          </select>
+        </label>
+        <button class="small-tool" id="duplicatesBtn"><span>⧉</span> فحص التطابق</button>
+        <button class="small-tool trash-shortcut" id="trashBtn"><span>⌫</span> السلة</button>
+      </div>
+
+      <div id="sleepBanner" class="sleep-banner hidden"><span>◷</span><span id="sleepText">مؤقت النوم نشط</span><button id="cancelSleepBtn">إلغاء</button></div>
+      <div class="list-heading"><span>المقاطع الصوتية</span><span id="visibleCount">0 ملف</span></div>
+      <div id="audioList" class="audio-list"></div>
+      <div id="emptyState" class="empty-state hidden"><div class="empty-disc">♫</div><h3>لا توجد مقاطع هنا</h3><p>عند منح الإذن ستظهر كل ملفات الصوت التي يتيحها نظام Android.</p><button class="outline-button" id="emptyPermissionBtn">فحص الإذن</button></div>
+      <button id="lastTrackBtn" class="last-track-button hidden" type="button" aria-label="تشغيل آخر مقطع استمعت إليه">
+        <span class="last-track-medal" aria-hidden="true">↶</span>
+        <span class="last-track-copy"><small>استئناف الاستماع</small><b id="lastTrackTitle">آخر مقطع</b><em id="lastTrackSubtitle">متابعة من موضعك المحفوظ</em></span>
+        <span class="last-track-play" aria-hidden="true">▶</span>
+      </button>
+    </main>
+
+    <main id="playerScreen" class="screen player-screen">
+      <div class="player-top"><button class="back-button" id="backToLibrary">‹ المكتبة</button><span class="player-caption">NOW PLAYING</span><button class="icon-button" id="playerSettingsBtn">⚙</button></div>
+      <div class="cover-card" id="coverCard">
+        <div class="cover-glow"></div>
+        <img id="coverImage" class="cover-image hidden" alt="غلاف المشغل">
+        <div id="coverFallback" class="cover-fallback"><div class="cover-note">♫</div><div class="cover-brand">VELORA AUDIO</div></div>
+        <div class="cover-actions"><button class="cover-edit" id="coverEditBtn" aria-label="تغيير صورة الغلاف">✦</button><button class="cover-remove" id="coverRemoveBtn" aria-label="إزالة صورة الغلاف">×</button></div>
+      </div>
+      <div class="track-meta"><div class="eyebrow">يُشغّل الآن</div><h2 id="playerTitle">اختر مقطعاً من المكتبة</h2><div id="playerAlbum" class="track-subtitle">Velora Player · High Fidelity</div></div>
+      <div class="waveform" id="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="seek-area">
+        <div class="time-row"><button class="time-jump-toggle" id="timeJumpToggle">◷ <span>انتقال دقيق</span></button><div class="time-readout"><b id="currentTime">00:00:00</b><span>/</span><span id="durationTime">00:00:00</span></div><button class="repeat-button" id="repeatBtn" title="تكرار المقطع">⟳<small>1</small></button></div>
+        <div id="timeJumpPanel" class="time-jump-panel hidden">
+          <div class="jump-heading"><span>انتقال إلى موضع محدد</span><span id="jumpCurrent">00:00:00</span></div>
+          <div class="time-inputs"><label>ساعة<input id="jumpHours" type="number" min="0" max="999" inputmode="numeric" value="0"></label><label>دقيقة<input id="jumpMinutes" type="number" min="0" max="59" inputmode="numeric" value="0"></label><label>ثانية<input id="jumpSeconds" type="number" min="0" max="59" inputmode="numeric" value="0"></label><button class="gold-button jump-submit" id="jumpGo">انتقال</button></div>
+        </div>
+        <input id="seekSlider" class="seek-slider" type="range" min="0" max="1000" value="0" step="1" aria-label="شريط تقدم الصوت">
+        <div class="seek-label">شريط التمرير</div>
+      </div>
+      <div class="transport-controls">
+        <button class="transport" id="rewindBtn"><span class="transport-disc">↶<small id="rewindValue">20</small></span><em>رجوع</em></button>
+        <button class="transport" id="previousBtn"><span class="transport-disc">◀|</span><em>السابق</em></button>
+        <button class="transport play-main" id="playPauseBtn"><span class="transport-disc">▶</span><em id="playPauseLabel">تشغيل</em></button>
+        <button class="transport" id="nextBtn"><span class="transport-disc">|▶</span><em>التالي</em></button>
+        <button class="transport" id="forwardBtn"><span class="transport-disc">↷<small id="forwardValue">20</small></span><em>تقديم</em></button>
+      </div>
+      <div class="player-footer">
+        <button class="footer-action" id="muteBtn"><span>◖</span><small>كتم الصوت</small></button>
+        <button class="footer-action" id="playerSettingsBottom"><span>⚙</span><small>الإعدادات</small></button>
+        <button class="footer-action favorite-action" id="favoriteCurrentBtn"><span>☆</span><small>إضافة للمفضلة</small></button>
+        <button class="footer-action" id="sleepBtn"><span>◷</span><small>مؤقت النوم</small></button>
+        <button class="footer-action" id="fullscreenBtn"><span>⛶</span><small>ملء الشاشة</small></button>
+      </div>
+    </main>
+
+    <main id="trashScreen" class="screen">
+      <div class="subpage-heading"><button class="back-button" id="backFromTrash">‹ رجوع</button><div><div class="eyebrow">إدارة الملفات</div><h1>سلة المهملات</h1></div><span class="trash-count" id="trashCount">0</span><button class="small-tool" id="emptyTrashBtn">إفراغ السلة</button></div>
+      <p class="subline">يمكنك استعادة المقاطع مع مواضع الاستماع المحفوظة أو طلب حذفها نهائياً.</p>
+      <div id="trashList" class="audio-list"></div>
+      <div id="trashEmpty" class="empty-state"><div class="empty-disc">⌫</div><h3>السلة فارغة</h3><p>الملفات التي تنقلها من المكتبة تظهر هنا.</p></div>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav"><button class="nav-item active" data-screen="libraryScreen"><span>♫</span><small>المكتبة</small></button><button class="nav-item" data-screen="playerScreen"><span>◉</span><small>المشغل</small></button><button class="nav-item" data-screen="trashScreen"><span>⌫</span><small>السلة</small></button><button class="nav-item" id="navSettings"><span>⚙</span><small>الإعدادات</small></button></nav>
+
+    <div id="miniPlayer" class="mini-player hidden"><button id="miniPlay" class="mini-play">▶</button><button id="miniOpen" class="mini-info"><b id="miniTitle">آخر مقطع</b><small id="miniSubtitle">اضغط للمتابعة من موضعك المحفوظ</small></button><div class="mini-meter"><i id="miniMeterFill"></i></div></div>
+  </div>
+
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="sheet">
+      <div class="sheet-grab"></div><div class="sheet-header"><div><div class="eyebrow">تحكم كامل</div><h2>الإعدادات</h2></div><button class="close-button" id="closeSettings">×</button></div>
+      <section class="setting-card"><h3>طبقة الصوت <small>مستقلة عن السرعة</small></h3><p>معالجة Media3 المدمجة في Android لتغيير الطبقة دون تغيير سرعة التشغيل.</p><div class="pitch-grid">
+        <button data-pitch="1.10"><b>ولد</b><small>أعلى قليلاً</small></button><button data-pitch="0.94"><b>رجل</b><small>أعمق</small></button><button data-pitch="1.18"><b>فتاة</b><small>أعلى</small></button><button data-pitch="1.07"><b>امرأة</b><small>متوازن</small></button>
+      </div><button class="reset-button" id="resetPitch">إرجاع الطبقة الطبيعية</button></section>
+      <section class="setting-card"><div class="setting-line"><h3>سرعة التشغيل</h3><b id="speedValue">1.00×</b></div><input id="speedSlider" class="gold-slider" type="range" min="0.65" max="2" value="1" step="0.05"><div class="setting-hints"><span>0.65×</span><span>2.00×</span></div><button class="reset-button" id="resetSpeed">إرجاع السرعة إلى 1.00×</button></section>
+      <section class="setting-card"><h3>التقديم والرجوع</h3><p>اختر عدد الثواني للأزرار أسفل المشغل، واكتب القيمة من لوحة المفاتيح.</p><div class="skip-setting"><input id="skipInput" type="number" min="1" max="86400" inputmode="numeric" value="20"><span>ثانية</span><button class="gold-button" id="saveSkip">حفظ</button></div><div class="quick-values"><button data-skip="10">10 ث</button><button data-skip="20">20 ث</button><button data-skip="30">30 ث</button><button data-skip="60">60 ث</button><button data-skip="120">120 ث</button></div></section>
+      <section class="setting-card"><h3>مؤقت النوم</h3><p>يتدرج الصوت إلى الصمت، ثم يتوقف مع حفظ موضع الاستماع.</p><div class="skip-setting"><input id="sleepMinutes" type="number" min="1" max="1440" value="30" inputmode="numeric"><span>دقيقة</span><button class="gold-button" id="startSleep">تفعيل</button></div><button class="reset-button danger-text" id="stopSleep">إلغاء المؤقت الحالي</button></section>
+      <section class="setting-card"><h3>إدارة المكتبة</h3><div class="manage-grid"><button id="settingsRefresh">↻ تحديث المكتبة</button><button id="settingsDuplicates">⧉ فحص المكررات</button><button id="settingsTrash">⌫ فتح السلة</button><button id="settingsPermission">◈ أذونات الصوت</button></div><p class="safety-note">فحص المكررات يعتمد على بصمة SHA-256 للملف بالكامل. لا يتم حذف نسخة نهائياً تلقائياً.</p></section>
+      <div class="version-label">VELORA PLAYER · 1.2.2</div>
+    </div>
+  </div>
+
+  <div id="renameOverlay" class="dialog-overlay hidden"><div class="dialog-card"><h3>تعديل اسم المقطع</h3><input id="renameInput" maxlength="140" autocomplete="off"><div class="dialog-actions"><button id="renameCancel" class="outline-button">إلغاء</button><button id="renameSave" class="gold-button">حفظ الاسم</button></div></div></div>
+  <div id="confirmOverlay" class="dialog-overlay hidden"><div class="dialog-card"><h3 id="confirmTitle">تأكيد العملية</h3><p id="confirmText">هل تريد المتابعة؟</p><div class="dialog-actions"><button id="confirmCancel" class="outline-button">إلغاء</button><button id="confirmOk" class="gold-button">متابعة</button></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

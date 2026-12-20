@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep obsidian tile with a double champagne rim. -->
+    <path android:fillColor="#050811"
+        android:pathData="M18,4 H90 C98,4 104,10 104,18 V90 C104,98 98,104 90,104 H18 C10,104 4,98 4,90 V18 C4,10 10,4 18,4 Z" />
+    <path android:fillColor="#111A2C"
+        android:pathData="M20,10 H88 C94,10 98,14 98,20 V88 C98,94 94,98 88,98 H20 C14,98 10,94 10,88 V20 C10,14 14,10 20,10 Z" />
+    <path android:fillColor="#00000000"
+        android:strokeColor="#D6B65F"
+        android:strokeWidth="1.7"
+        android:pathData="M20,8 H88 C96,8 100,12 100,20 V88 C100,96 96,100 88,100 H20 C12,100 8,96 8,88 V20 C8,12 12,8 20,8 Z" />
+
+    <!-- Subtle bronze medallion and sound-wave halo. -->
+    <path android:fillColor="#1E2638"
+        android:pathData="M54,17 C74,17 91,33 91,54 C91,75 74,91 54,91 C34,91 17,75 17,54 C17,33 34,17 54,17 Z" />
+    <path android:fillColor="#00000000"
+        android:strokeColor="#9C653E"
+        android:strokeWidth="1.4"
+        android:pathData="M54,20 C72,20 87,35 87,54 C87,73 72,88 54,88 C36,88 21,73 21,54 C21,35 36,20 54,20 Z" />
+
+    <!-- Stylized double music note: warm copper body with a pale-gold highlight. -->
+    <path android:fillColor="#B86E3E"
+        android:pathData="M52,28 C52,25 54,23 57,22 L76,17 C79,16 82,18 82,21 V64 C82,73 75,80 66,80 C59,80 54,75 54,69 C54,62 60,57 68,57 C70,57 72,58 74,59 V31 L59,35 V74 C59,83 52,90 43,90 C36,90 31,85 31,79 C31,72 37,67 45,67 C47,67 49,68 52,69 Z" />
+    <path android:fillColor="#F5E3B2"
+        android:pathData="M57,27 L75,22 V28 L57,33 Z" />
+    <path android:fillColor="#F8EAC8"
+        android:pathData="M67,63 C62,63 58,66 58,70 C58,73 61,76 66,76 C72,76 77,71 77,65 V61 C74,62 71,63 67,63 Z" />
+    <path android:fillColor="#F8EAC8"
+        android:pathData="M44,73 C39,73 35,76 35,80 C35,83 38,86 43,86 C49,86 54,81 54,75 V71 C51,72 48,73 44,73 Z" />
+
+    <!-- Fine audio pulse below the note. -->
+    <path android:fillColor="#D8B65D" android:pathData="M25,55 h3 v8 h-3 z" />
+    <path android:fillColor="#E9C982" android:pathData="M31,50 h3 v18 h-3 z" />
+    <path android:fillColor="#D8B65D" android:pathData="M77,50 h3 v18 h-3 z" />
+    <path android:fillColor="#E9C982" android:pathData="M83,55 h3 v8 h-3 z" />
+</vector>
